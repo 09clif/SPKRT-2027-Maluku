@@ -418,8 +418,13 @@ mark{background:color-mix(in srgb,var(--accent) 50%,transparent);color:inherit;b
     var key = 'live-' + name + '.json';
     return openCache().catch(function () { return null; }).then(function (c) {
       return (c ? c.match(key) : null).then(function (hit) { return hit || fetch('data/' + name + '.json'); });
-    }).then(function (r) { return r.text(); }).then(function (txt) {
-      loaded[name] = txt; refresh(name, key); return JSON.parse(txt);
+    }).then(function (r) {
+      if (!r.ok) throw new Error('File data/' + name + '.json tidak ditemukan di hosting (HTTP ' + r.status + '). Pastikan folder "data" ikut terunggah bersama index.html.');
+      return r.text();
+    }).then(function (txt) {
+      var d;
+      try { d = JSON.parse(txt); } catch (e) { throw new Error('File data/' + name + '.json bukan JSON yang valid (kemungkinan folder "data" belum terunggah ke hosting).'); }
+      loaded[name] = txt; refresh(name, key); return d;
     });
   }
   function Runner(s, f) { this._s = s || null; this._f = f || null; }
