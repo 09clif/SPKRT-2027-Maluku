@@ -1,0 +1,20 @@
+APLIKASI PWA - SURVEI POLA KONSUMSI RUMAH TANGGA 2027 MALUKU
+
+Isi folder ini adalah situs statis. Unggah SEMUA isi folder (bukan zip-nya), TERMASUK folder "data" dan "icons", ke hosting HTTPS, mis. GitHub Pages / Netlify / Cloudflare Pages.
+
+GitHub Pages:
+ 1. Buat repository baru (public). Di halaman "Add file > Upload files", SERET file index.html, sw.js, manifest.webmanifest, config.js
+    DAN folder "data" serta folder "icons" ke area unggah (jangan hanya memilih file lewat tombol "choose your files", karena folder tidak ikut).
+    Setelah itu pastikan di repository terlihat folder data/ (berisi app.json, kualitas.json, poin.json) dan icons/.
+ 2. Settings > Pages > Build and deployment > Source: Deploy from a branch > Branch: main, folder: /(root) > Save.
+ 3. Tunggu 1-2 menit, buka https://NAMAANDA.github.io/NAMA-REPO/ di HP.
+
+Pasang di HP:
+ - Android (Chrome): tekan tombol "Pasang di HP" di bagian atas, atau menu titik tiga > Instal aplikasi.
+ - iPhone/iPad (Safari): Bagikan > Tambahkan ke Layar Utama.
+Setelah dibuka sekali saat online, aplikasi tetap bisa dibuka tanpa internet.
+
+Sinkron otomatis dari spreadsheet (opsional): isi liveUrl di config.js dengan URL Web App Apps Script (berakhiran /exec),
+dan pasang Code.gs terbaru (doGet sudah mendukung ?data=...). Deployment harus "Who has access: Anyone".
+
+Memperbarui data/tampilan secara manual: ganti file di folder ini lalu ubah angka VERSION di sw.js agar HP mengunduh ulang.
